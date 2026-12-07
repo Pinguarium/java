@@ -50,6 +50,9 @@ public class BookStoreMain {
                 case 5:
                     sellProduct();
                     break;
+                case 6:
+                    showBestSellers();
+                    break;
                 case 9:
                     registerTestData();
                     break;
@@ -70,6 +73,7 @@ public class BookStoreMain {
         System.out.println(" 3. 검색");
         System.out.println(" 4. 삭제");
         System.out.println(" 5. 판매");
+        System.out.println(" 6. 베스트3");
         System.out.println(" 9. 테스트 데이터 등록");
         System.out.println(" 0. 종료");
         System.out.println("================================");
@@ -185,6 +189,26 @@ public class BookStoreMain {
         } else {
             System.out.println("판매되었습니다. " + p.getTitle() + " " + quantity + "개, "
                     + (p.getPrice() * quantity) + "원 (누적 판매수량: " + p.getSalesCount() + ")");
+        }
+    }
+
+    // 6. 베스트3 : 가장 많이 팔린 상품 3개를 한 줄에 하나씩 보여준다.
+    private void showBestSellers() {
+        System.out.println();
+        System.out.println("--- 베스트3 ---");
+
+        ArrayList<Product> best = service.getBestSellers(3);
+        if (best.isEmpty()) {
+            System.out.println("아직 판매된 상품이 없습니다.");
+            return;
+        }
+
+        for (int i = 0; i < best.size(); i++) {
+            Product p = best.get(i);
+            System.out.println((i + 1) + "위 | 상품번호: " + p.getNo()
+                    + " | 제목: " + p.getTitle()
+                    + " | 가격: " + p.getPrice() + "원"
+                    + " | 판매량: " + p.getSalesCount() + "개");
         }
     }
 

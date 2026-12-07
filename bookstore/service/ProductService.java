@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
+import java.util.Comparator;
 
 import bookstore.dto.Album;
 import bookstore.dto.Book;
@@ -100,6 +101,30 @@ public class ProductService {
             }
         }
         return null;
+    }
+
+    // 6. 베스트 상품 : 판매 수량이 많은 순으로 최대 count개를 돌려준다.
+    //    - 한 번도 팔리지 않은 상품(판매 수량 0)은 제외한다.
+    //    - 판매 수량이 같으면 상품번호가 작은(먼저 등록된) 상품이 앞에 온다.
+    public ArrayList<Product> getBestSellers(int count) {
+        // 원본 목록의 순서를 바꾸지 않도록 판매된 상품만 새 리스트에 복사한다.
+        ArrayList<Product> sorted = new ArrayList<>();
+        for (Product p : list) {
+            if (p.getSalesCount() > 0) {
+                sorted.add(p);
+            }
+        }
+
+        // 판매 수량 내림차순 → 같으면 상품번호 오름차순
+        sorted.sort(Comparator.comparingInt(Product::getSalesCount).reversed()
+                .thenComparingInt(Product::getNo));
+
+        // 앞에서부터 최대 count개만 담아서 돌려준다.
+        ArrayList<Product> result = new ArrayList<>();
+        for (int i = 0; i < sorted.size() && i < count; i++) {
+            result.add(sorted.get(i));
+        }
+        return result;
     }
 
     // ===== 개발/테스트용 임시 메소드 =====
